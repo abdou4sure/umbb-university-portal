@@ -1,0 +1,44 @@
+<footer class="umbb-footer mt-auto pt-5 pb-4">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-5">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="{{ url_for('static', filename='images/umbb-crest.svg') }}" alt="UMBB Crest" width="36" height="36">
+                    <div>
+                        <h6 class="mb-0 text-white fw-bold">{{ university_name }}</h6>
+                        <small class="text-white-50">{{ university_location }}</small>
+                    </div>
+                </div>
+                <p class="small text-white-50 mb-0">
+                    Dynamic university information and announcement portal developed for academic Cloud Computing evaluation.
+                    Sample departments and announcements shown in this application are demonstration records stored in PostgreSQL.
+                </p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h6 class="text-white fw-semibold mb-3">Navigation</h6>
+                <ul class="list-unstyled small mb-0">
+                    <li class="mb-2"><a href="{{ url_for('public.home') }}">Home</a></li>
+                    <li class="mb-2"><a href="{{ url_for('public.departments') }}">Departments</a></li>
+                    <li class="mb-2"><a href="{{ url_for('public.announcements') }}">Published Announcements</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-4">
+                <h6 class="text-white fw-semibold mb-3">Administration &amp; Platform</h6>
+                <ul class="list-unstyled small mb-0">
+                    {% if current_user.is_authenticated %}
+                        <li class="mb-2"><a href="{{ url_for('admin.dashboard') }}">Administration Dashboard</a></li>
+                        <li class="mb-2"><a href="{{ url_for('admin.announcements') }}">Manage Announcements</a></li>
+                    {% else %}
+                        <li class="mb-2"><a href="{{ url_for('auth.login') }}">Administrator Sign In</a></li>
+                    {% endif %}
+                    <li class="text-white-50">Stack: Flask • PostgreSQL • Gunicorn</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+            <span>&copy; {{ current_year }} {{ university_name }}</span>
+            <span>Cloud Computing Academic Project — Demonstration Portal</span>
+        </div>
+    </div>
+</footer>

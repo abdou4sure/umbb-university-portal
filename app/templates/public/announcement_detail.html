@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ announcement.title }} | {{ university_name }}{% endblock %}
+
+{% block content %}
+<section class="umbb-page-banner py-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}" class="text-white-50">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('public.announcements') }}" class="text-white-50">Announcements</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">Details</li>
+            </ol>
+        </nav>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="badge bg-warning text-dark fw-semibold">{{ announcement.category }}</span>
+            <span class="small text-white-50">
+                <i class="bi bi-calendar3 me-1"></i>
+                Published {{ (announcement.published_at or announcement.created_at).strftime('%B %d, %Y at %H:%M UTC') }}
+            </span>
+        </div>
+        <h1 class="h2 fw-bold mb-0">{{ announcement.title }}</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <article class="card border-0 shadow-sm">
+                    {% if announcement.featured_image_url %}
+                        <img src="{{ announcement.featured_image_url }}" class="card-img-top" style="max-height: 400px; object-fit: cover;" alt="{{ announcement.title }}">
+                    {% endif %}
+                    <div class="card-body p-4 p-md-5">
+                        <div class="umbb-article-content text-dark mb-4">{{ announcement.content }}</div>
+
+                        <hr class="my-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
+                            <div>
+                                <span>Last updated: {{ announcement.updated_at.strftime('%B %d, %Y') }}</span>
+                                {% if announcement.author %}
+                                    <span class="mx-2">•</span>
+                                    <span>Published by {{ announcement.author.username }}</span>
+                                {% endif %}
+                            </div>
+                            <a href="{{ url_for('public.announcements') }}" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-arrow-left me-1"></i>Back to Announcements
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

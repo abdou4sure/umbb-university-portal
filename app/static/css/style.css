@@ -1,0 +1,133 @@
+:root {
+    --umbb-navy: #0f2c59;
+    --umbb-navy-dark: #091d3e;
+    --umbb-slate: #1e3a6d;
+    --umbb-gold: #c59b27;
+    --umbb-gold-hover: #b0881d;
+    --umbb-bg: #f4f6f9;
+    --umbb-ink: #1e293b;
+}
+
+body {
+    background-color: var(--umbb-bg);
+    color: var(--umbb-ink);
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+.umbb-topbar {
+    background-color: var(--umbb-navy-dark);
+    color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.umbb-navbar {
+    background-color: var(--umbb-navy);
+}
+
+.umbb-brand-sub {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 400;
+}
+
+.btn-umbb-gold {
+    background-color: var(--umbb-gold);
+    border-color: var(--umbb-gold);
+    color: #091d3e;
+}
+
+.btn-umbb-gold:hover,
+.btn-umbb-gold:focus {
+    background-color: var(--umbb-gold-hover);
+    border-color: var(--umbb-gold-hover);
+    color: #091d3e;
+}
+
+.btn-umbb-navy {
+    background-color: var(--umbb-navy);
+    border-color: var(--umbb-navy);
+    color: #ffffff;
+}
+
+.btn-umbb-navy:hover,
+.btn-umbb-navy:focus {
+    background-color: var(--umbb-slate);
+    border-color: var(--umbb-slate);
+    color: #ffffff;
+}
+
+.umbb-hero {
+    background: linear-gradient(135deg, var(--umbb-navy-dark) 0%, var(--umbb-navy) 55%, var(--umbb-slate) 100%);
+    color: #ffffff;
+    border-bottom: 4px solid var(--umbb-gold);
+}
+
+.umbb-page-banner {
+    background-color: var(--umbb-navy);
+    color: #ffffff;
+    border-bottom: 3px solid var(--umbb-gold);
+}
+
+.umbb-card {
+    border-radius: 0.65rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.umbb-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1.25rem rgba(15, 44, 89, 0.1) !important;
+}
+
+.umbb-card-img {
+    height: 185px;
+    object-fit: cover;
+    border-top-left-radius: 0.65rem;
+    border-top-right-radius: 0.65rem;
+}
+
+.umbb-card-link {
+    color: var(--umbb-navy);
+}
+
+.umbb-card-link:hover {
+    color: var(--umbb-slate);
+}
+
+.umbb-badge-category {
+    background-color: rgba(15, 44, 89, 0.1);
+    color: var(--umbb-navy);
+    font-weight: 600;
+}
+
+.umbb-dept-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.5rem;
+    background-color: rgba(15, 44, 89, 0.08);
+    color: var(--umbb-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.umbb-article-content {
+    white-space: pre-line;
+    line-height: 1.75;
+    font-size: 1.03rem;
+}
+
+.umbb-footer {
+    background-color: var(--umbb-navy-dark);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.umbb-footer a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+}
+
+.umbb-footer a:hover {
+    color: var(--umbb-gold);
+    text-decoration: underline;
+}

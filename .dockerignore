@@ -1,0 +1,28 @@
+# Git & VCS
+.git
+.gitignore
+
+# Virtual environments & Python caches
+.venv
+venv
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.coverage
+
+# Secrets & local DBs
+.env
+.env.*
+!.env.example
+instance
+*.db
+*.sqlite
+*.sqlite3
+
+# Docs & IDE
+docs
+.vscode
+.idea
+.DS_Store
+Thumbs.db

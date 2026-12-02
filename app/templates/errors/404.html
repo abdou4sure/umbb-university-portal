@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | {{ university_name }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container text-center py-4">
+        <div class="display-3 fw-bold text-primary mb-2">404</div>
+        <h1 class="h3 fw-bold mb-3">Resource Not Found</h1>
+        <p class="text-secondary mb-4">The requested page, department, or published announcement could not be found.</p>
+        <div class="d-flex justify-content-center gap-2">
+            <a href="{{ url_for('public.home') }}" class="btn btn-umbb-navy">Return to Homepage</a>
+            <a href="{{ url_for('public.announcements') }}" class="btn btn-outline-secondary">Browse Announcements</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

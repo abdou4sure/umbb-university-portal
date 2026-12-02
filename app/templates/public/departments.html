@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Departments | {{ university_name }}{% endblock %}
+
+{% block content %}
+<section class="umbb-page-banner py-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}" class="text-white-50">Home</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">Departments</li>
+            </ol>
+        </nav>
+        <h1 class="h2 fw-bold mb-1">University Departments</h1>
+        <p class="mb-0 text-white-50">Academic departments stored dynamically in PostgreSQL for {{ university_name }}.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if departments %}
+            <div class="row g-4">
+                {% for department in departments %}
+                    <div class="col-md-6 col-lg-4">
+                        <article class="card umbb-card h-100 border-0 shadow-sm">
+                            {% if department.image_url %}
+                                <img src="{{ department.image_url }}" class="card-img-top umbb-card-img" alt="{{ department.name }}">
+                            {% endif %}
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <div class="umbb-dept-icon">
+                                        <i class="bi bi-building"></i>
+                                    </div>
+                                    <h2 class="h5 fw-bold mb-0">
+                                        <a href="{{ url_for('public.department_detail', slug=department.slug) }}" class="text-decoration-none umbb-card-link stretched-link">
+                                            {{ department.name }}
+                                        </a>
+                                    </h2>
+                                </div>
+                                <p class="card-text text-secondary small flex-grow-1 mb-3">
+                                    {{ department.description }}
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top small">
+                                    <span class="text-muted">Slug: <code>{{ department.slug }}</code></span>
+                                    <span class="fw-semibold text-primary">Details <i class="bi bi-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-light border shadow-sm">
+                No departments found in the database.
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

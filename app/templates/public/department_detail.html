@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ department.name }} | {{ university_name }}{% endblock %}
+
+{% block content %}
+<section class="umbb-page-banner py-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}" class="text-white-50">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('public.departments') }}" class="text-white-50">Departments</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">{{ department.name }}</li>
+            </ol>
+        </nav>
+        <h1 class="h2 fw-bold mb-0">{{ department.name }}</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-sm">
+                    {% if department.image_url %}
+                        <img src="{{ department.image_url }}" class="card-img-top" style="max-height: 360px; object-fit: cover;" alt="{{ department.name }}">
+                    {% endif %}
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="umbb-dept-icon">
+                                <i class="bi bi-mortarboard-fill"></i>
+                            </div>
+                            <div>
+                                <h2 class="h4 fw-bold mb-1">{{ department.name }}</h2>
+                                <span class="badge umbb-badge-category">{{ university_short_name }} Academic Department</span>
+                            </div>
+                        </div>
+                        <p class="umbb-article-content text-secondary mb-4">{{ department.description }}</p>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top small text-muted">
+                            <span>Added on {{ department.created_at.strftime('%B %d, %Y') }}</span>
+                            <a href="{{ url_for('public.departments') }}" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-arrow-left me-1"></i>Back to All Departments
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

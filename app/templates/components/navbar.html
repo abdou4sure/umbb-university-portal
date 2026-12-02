@@ -1,0 +1,64 @@
+<header class="umbb-header sticky-top shadow-sm">
+    <div class="umbb-topbar py-1 d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center small">
+            <span><i class="bi bi-geo-alt-fill me-1"></i>Boumerdès, Algeria — Academic Information Portal</span>
+            <span>Demo Environment Notice: Sample content is marked as demonstration data</span>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark umbb-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('public.home') }}">
+                <img src="{{ url_for('static', filename='images/umbb-crest.svg') }}" alt="UMBB Crest" width="38" height="38" class="rounded">
+                <div class="lh-sm">
+                    <span class="fw-bold d-block">UMBB</span>
+                    <small class="umbb-brand-sub d-none d-sm-block">Université M’Hamed Bougara de Boumerdès</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'public.home' %}active{% endif %}" href="{{ url_for('public.home') }}">
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint in ['public.departments', 'public.department_detail'] %}active{% endif %}" href="{{ url_for('public.departments') }}">
+                            Departments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint in ['public.announcements', 'public.announcement_detail', 'public.announcement_detail_by_id'] %}active{% endif %}" href="{{ url_for('public.announcements') }}">
+                            Announcements
+                        </a>
+                    </li>
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-umbb-gold btn-sm fw-semibold" href="{{ url_for('admin.dashboard') }}">
+                                <i class="bi bi-speedometer2 me-1"></i>Admin Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item ms-lg-1">
+                            <form method="post" action="{{ url_for('auth.logout') }}" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+                                </button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.login') }}">
+                                <i class="bi bi-shield-lock me-1"></i>Admin Login
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

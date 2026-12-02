@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Announcements | {{ university_name }}{% endblock %}
+
+{% block content %}
+<section class="umbb-page-banner py-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}" class="text-white-50">Home</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">Announcements</li>
+            </ol>
+        </nav>
+        <h1 class="h2 fw-bold mb-1">Published Announcements</h1>
+        <p class="mb-0 text-white-50">Official-style notices and academic updates published for {{ university_name }}.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <form method="get" action="{{ url_for('public.announcements') }}" class="card border-0 shadow-sm p-3 mb-4">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <label for="searchInput" class="visually-hidden">Search announcements</label>
+                    <input type="text" id="searchInput" name="q" value="{{ search_query }}" class="form-control" placeholder="Search by title or keyword…">
+                </div>
+                <div class="col-md-4">
+                    <label for="categorySelect" class="visually-hidden">Filter by category</label>
+                    <select id="categorySelect" name="category" class="form-select">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-umbb-navy flex-grow-1">
+                        <i class="bi bi-search me-1"></i>Filter
+                    </button>
+                    {% if search_query or selected_category %}
+                        <a href="{{ url_for('public.announcements') }}" class="btn btn-outline-secondary">Reset</a>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+
+        {% if announcements %}
+            <div class="row g-4">
+                {% for announcement in announcements %}
+                    <div class="col-md-6 col-lg-4">
+                        {% include "components/announcement_card.html" %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if pagination.pages > 1 %}
+                <nav class="mt-5" aria-label="Announcement pagination">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+                            <a class="page-link" href="{{ url_for('public.announcements', page=pagination.prev_num, category=selected_category, q=search_query) }}">Previous</a>
+                        </li>
+                        {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                            {% if page_num %}
+                                <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+                                    <a class="page-link" href="{{ url_for('public.announcements', page=page_num, category=selected_category, q=search_query) }}">{{ page_num }}</a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled"><span class="page-link">…</span></li>
+                            {% endif %}
+                        {% endfor %}
+                        <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+                            <a class="page-link" href="{{ url_for('public.announcements', page=pagination.next_num, category=selected_category, q=search_query) }}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="alert alert-light border shadow-sm">
+                <i class="bi bi-info-circle me-2"></i>No published announcements match your criteria.
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

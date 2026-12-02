@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: umbb_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-umbb_db}
+      POSTGRES_USER: ${POSTGRES_USER:-umbb_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_db_password}
+    volumes:
+      - umbb_postgres_data:/var/lib/postgresql/data
+    networks:
+      - umbb_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-umbb_user} -d $${POSTGRES_DB:-umbb_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: umbb_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_CONFIG: production
+      FLASK_APP: run.py
+      SECRET_KEY: ${SECRET_KEY:-replace-with-a-secure-random-secret-key}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-umbb_user}:${POSTGRES_PASSWORD:-change_me_db_password}@db:5432/${POSTGRES_DB:-umbb_db}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@umbb-demo.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-this-admin-password}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      PORT: 8000
+    ports:
+      - "8000:8000"
+    networks:
+      - umbb_network
+
+volumes:
+  umbb_postgres_data:
+    name: umbb_postgres_data
+
+networks:
+  umbb_network:
+    name: umbb_network
+    driver: bridge

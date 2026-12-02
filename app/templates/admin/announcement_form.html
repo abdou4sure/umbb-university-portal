@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit' if mode == 'edit' else 'Create' }} Announcement | {{ university_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="umbb-admin-banner py-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('admin.dashboard') }}" class="text-white-50">Admin Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('admin.announcements') }}" class="text-white-50">Announcements</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">{{ 'Edit' if mode == 'edit' else 'Create' }}</li>
+            </ol>
+        </nav>
+        <h1 class="h3 fw-bold mb-0">{{ 'Edit Announcement' if mode == 'edit' else 'Create New Announcement' }}</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4 p-md-5">
+                        <form method="post" novalidate>
+                            {{ form.hidden_tag() }}
+
+                            <div class="mb-3">
+                                {{ form.title.label(class="form-label fw-semibold") }}
+                                {{ form.title(class="form-control" + (" is-invalid" if form.title.errors else ""), placeholder="Enter a clear, descriptive announcement title") }}
+                                {% for error in form.title.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    {{ form.category.label(class="form-label fw-semibold") }}
+                                    {{ form.category(class="form-select" + (" is-invalid" if form.category.errors else "")) }}
+                                    {% for error in form.category.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form.status.label(class="form-label fw-semibold") }}
+                                    {{ form.status(class="form-select" + (" is-invalid" if form.status.errors else "")) }}
+                                    {% for error in form.status.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form.featured_image_url.label(class="form-label fw-semibold") }}
+                                {{ form.featured_image_url(class="form-control" + (" is-invalid" if form.featured_image_url.errors else ""), placeholder="https://example.com/image.jpg or /static/images/banner.jpg") }}
+                                {% for error in form.featured_image_url.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                                <div class="form-text">Optional. Leave blank if no header image is needed.</div>
+                            </div>
+
+                            <div class="mb-4">
+                                {{ form.content.label(class="form-label fw-semibold") }}
+                                {{ form.content(class="form-control" + (" is-invalid" if form.content.errors else ""), rows="9", placeholder="Write the full announcement details...") }}
+                                {% for error in form.content.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <a href="{{ url_for('admin.announcements') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left me-1"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-umbb-navy px-4 fw-semibold">
+                                    <i class="bi bi-check2-circle me-1"></i>{{ 'Update Announcement' if mode == 'edit' else 'Save Announcement' }}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

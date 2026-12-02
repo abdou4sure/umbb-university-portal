@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Preview: {{ announcement.title }} | {{ university_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="umbb-admin-banner py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1 small">
+                    <li class="breadcrumb-item"><a href="{{ url_for('admin.dashboard') }}" class="text-white-50">Admin Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('admin.announcements') }}" class="text-white-50">Announcements</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">Preview #{{ announcement.id }}</li>
+                </ol>
+            </nav>
+            <h1 class="h3 fw-bold mb-0">{{ announcement.title }}</h1>
+        </div>
+        <div class="d-flex gap-2">
+            {% if announcement.status == 'published' %}
+                <a href="{{ url_for('public.announcement_detail', slug=announcement.slug) }}" class="btn btn-outline-light btn-sm" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right me-1"></i>Public View
+                </a>
+            {% endif %}
+            <a href="{{ url_for('admin.edit_announcement_view', announcement_id=announcement.id) }}" class="btn btn-umbb-gold btn-sm fw-semibold">
+                <i class="bi bi-pencil me-1"></i>Edit
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-sm">
+                    {% if announcement.featured_image_url %}
+                        <img src="{{ announcement.featured_image_url }}" class="card-img-top" style="max-height: 360px; object-fit: cover;" alt="{{ announcement.title }}">
+                    {% endif %}
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <span class="badge umbb-badge-category">{{ announcement.category }}</span>
+                            {% if announcement.status == 'published' %}
+                                <span class="badge bg-success">Published</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Draft (Not visible to public)</span>
+                            {% endif %}
+                            <span class="small text-muted ms-auto">Slug: <code>{{ announcement.slug }}</code></span>
+                        </div>
+
+                        <div class="umbb-article-content text-dark mb-4">{{ announcement.content }}</div>
+
+                        <hr>
+                        <div class="row small text-muted gy-2 mb-4">
+                            <div class="col-sm-4"><strong>Created:</strong> {{ announcement.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</div>
+                            <div class="col-sm-4"><strong>Updated:</strong> {{ announcement.updated_at.strftime('%Y-%m-%d %H:%M UTC') }}</div>
+                            <div class="col-sm-4"><strong>Published:</strong> {{ announcement.published_at.strftime('%Y-%m-%d %H:%M UTC') if announcement.published_at else 'Not published' }}</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{{ url_for('admin.announcements') }}" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-arrow-left me-1"></i>Back to List
+                            </a>
+                            <form method="post" action="{{ url_for('admin.delete_announcement_view', announcement_id=announcement.id) }}" data-confirm-delete data-confirm-title="{{ announcement.title }}">
+                                {{ delete_form.hidden_tag() }}
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash me-1"></i>Delete Announcement
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

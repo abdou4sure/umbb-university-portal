@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Home | {{ university_name }}{% endblock %}
+
+{% block content %}
+<section class="umbb-hero py-5">
+    <div class="container py-lg-4">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-8">
+                <span class="badge bg-light text-dark mb-3 px-3 py-2 fw-semibold">
+                    <i class="bi bi-mortarboard-fill me-1 text-warning"></i>Boumerdès, Algeria
+                </span>
+                <h1 class="display-5 fw-bold mb-3">
+                    UMBB – Université M’Hamed Bougara de Boumerdès
+                </h1>
+                <p class="lead text-white-50 mb-4">
+                    Official-style academic information and announcement portal connecting students, faculty, and visitors with university departments and published notices.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('public.announcements') }}" class="btn btn-umbb-gold btn-lg fw-semibold">
+                        <i class="bi bi-megaphone me-2"></i>View Announcements
+                    </a>
+                    <a href="{{ url_for('public.departments') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-building me-2"></i>Explore Departments
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card bg-white text-dark border-0 shadow p-4">
+                    <h2 class="h6 text-uppercase text-muted fw-bold mb-3">Live Portal Summary</h2>
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <span class="text-secondary"><i class="bi bi-building me-2 text-primary"></i>Departments Listed</span>
+                        <span class="fs-5 fw-bold text-primary">{{ total_departments }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <span class="text-secondary"><i class="bi bi-newspaper me-2 text-success"></i>Published Notices</span>
+                        <span class="fs-5 fw-bold text-success">{{ total_published }}</span>
+                    </div>
+                    <div class="pt-3 small text-muted">
+                        <i class="bi bi-database-check me-1"></i>Retrieved dynamically from PostgreSQL. Sample records are marked as demonstration data.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white border-bottom">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+                <h2 class="h3 fw-bold mb-3" style="color: var(--umbb-navy);">About the University</h2>
+                <p class="text-secondary mb-3">
+                    <strong>UMBB – Université M’Hamed Bougara de Boumerdès</strong> is a major Algerian public university located in Boumerdès, supporting higher education and scientific research across science, technology, engineering, and management disciplines.
+                </p>
+                <p class="text-secondary mb-0">
+                    This web portal centralizes academic departments and institutional announcements in a relational PostgreSQL database, enabling transparent public consultation alongside role-protected administrative publishing.
+                </p>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-4 rounded-3 border bg-light">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-3">Portal Capabilities</h3>
+                    <ul class="list-unstyled mb-0 small text-secondary">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Public browsing of UMBB departments and academic notices</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Draft and published workflow with automatic timestamps</li>
+                        <li class="mb-0"><i class="bi bi-check-circle-fill text-success me-2"></i>Consistent deployment on VirtualBox + Docker and Render PaaS</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+            <div>
+                <span class="text-uppercase small fw-bold text-primary">Latest Updates</span>
+                <h2 class="h3 fw-bold mb-0">Recent Published Announcements</h2>
+            </div>
+            <a href="{{ url_for('public.announcements') }}" class="btn btn-outline-primary btn-sm">
+                All Announcements <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        {% if recent_announcements %}
+            <div class="row g-4">
+                {% for announcement in recent_announcements %}
+                    <div class="col-md-6 col-lg-4">
+                        {% include "components/announcement_card.html" %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-light border shadow-sm">
+                <i class="bi bi-info-circle me-2"></i>No published announcements are currently available in the database.
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="py-5 bg-white border-top">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+            <div>
+                <span class="text-uppercase small fw-bold text-primary">Academic Units</span>
+                <h2 class="h3 fw-bold mb-0">University Departments Preview</h2>
+            </div>
+            <a href="{{ url_for('public.departments') }}" class="btn btn-outline-primary btn-sm">
+                View All Departments <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        {% if departments_preview %}
+            <div class="row g-4">
+                {% for department in departments_preview %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card umbb-card h-100 border shadow-sm">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <div class="umbb-dept-icon">
+                                        <i class="bi bi-mortarboard"></i>
+                                    </div>
+                                    <h3 class="h6 fw-bold mb-0">
+                                        <a href="{{ url_for('public.department_detail', slug=department.slug) }}" class="text-decoration-none umbb-card-link stretched-link">
+                                            {{ department.name }}
+                                        </a>
+                                    </h3>
+                                </div>
+                                <p class="small text-secondary mb-0 flex-grow-1">
+                                    {{ department.description[:140] }}{% if department.description|length > 140 %}…{% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-light border shadow-sm">
+                <i class="bi bi-info-circle me-2"></i>No departments have been populated in the database yet.
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
