@@ -1,7 +1,9 @@
+
 services:
   - type: web
     name: umbb-university-portal
     runtime: python
+    plan: free
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
@@ -32,3 +34,4 @@ databases:
   - name: umbb-postgres
     databaseName: umbb_db
     user: umbb_user
+    plan: free
