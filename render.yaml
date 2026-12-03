@@ -4,6 +4,7 @@ services:
     name: umbb-university-portal
     runtime: python
     plan: free
+
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
@@ -25,9 +26,11 @@ services:
         value: admin@umbb-demo.local
       - key: ADMIN_PASSWORD
         sync: false
+
     buildCommand: pip install -r requirements.txt
-    preDeployCommand: flask db upgrade && flask bootstrap-admin && flask seed-demo
-    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 2 --access-logfile - --error-logfile - run:app
+
+    startCommand: flask db upgrade && flask bootstrap-admin && flask seed-demo && exec gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 2 --access-logfile - --error-logfile - run:app
+
     healthCheckPath: /health
 
 databases:
